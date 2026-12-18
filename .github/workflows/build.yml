@@ -1,0 +1,71 @@
+name: Build ELITE CUP APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Prepare web app
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+
+      - name: Create Android project
+        run: |
+          npm init -y
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "ELITE CUP" com.elitecup.app --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: App icon
+        run: |
+          if [ -f icon.png ]; then
+            sudo apt-get update -y && sudo apt-get install -y imagemagick
+            R=android/app/src/main/res
+            rm -rf $R/mipmap-anydpi-v26
+            for p in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+              d=${p%%:*}; s=${p##*:}
+              convert icon.png -resize ${s}x${s} $R/mipmap-$d/ic_launcher.png
+              convert icon.png -resize ${s}x${s} $R/mipmap-$d/ic_launcher_round.png
+            done
+          fi
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk ELITE_CUP.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ELITE_CUP_APK
+          path: ELITE_CUP.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: ELITE CUP v${{ github.run_number }}
+          files: ELITE_CUP.apk
