@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<title>ELITE CUP</title>
+<style>
+:root{color-scheme:dark;--bg:#07080b;--l:#2a2f3c;--g:#e3c47d;--t:#f3ead2;--m:#9aa3b2;--r:#e5534b;--ok:#3ecf8e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(120% 55% at 50% 0,#1b2547,var(--bg) 62%) fixed;color:var(--t);font:15px/1.7 system-ui,Tahoma,sans-serif}
+.wrap{max-width:640px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(88px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:.3em 0}
+.gt{background:linear-gradient(#fff3c4,#e3c47d 50%,#a97f35);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{text-align:center;padding:16px 0 6px}.hero h1{font:900 34px/1.2 Georgia,serif;letter-spacing:5px;direction:ltr}.hero p{color:var(--m);margin:2px 0 10px}
+.card{background:linear-gradient(#171b25,#10131a);border:1px solid var(--l);border-radius:16px;padding:14px;margin:10px 0}
+.k{cursor:pointer}.k:active{border-color:var(--g)}
+.btn{display:block;width:100%;margin:8px 0;padding:12px;border-radius:12px;border:1px solid var(--l);background:#171b25;color:var(--t);font:inherit;font-weight:600}
+.btn.g{background:linear-gradient(#f3d98d,#b8914a);color:#1b1304;border:0}
+.btn.s{display:inline-block;width:auto;padding:5px 14px;margin:4px 0}
+.btn.d{color:var(--r)}
+.chip{display:inline-block;padding:0 10px;border-radius:99px;border:1px solid var(--l);font-size:12px;color:var(--m);margin:2px 0 2px 6px;background:0;font-family:inherit}
+.chip.on{color:var(--g);border-color:var(--g)}.chip.ok{color:var(--ok);border-color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stats div{background:#12151c;border:1px solid var(--l);border-radius:12px;text-align:center;padding:8px 2px}.stats b{display:block;font-size:20px;color:var(--g)}.stats span{font-size:11px;color:var(--m)}
+input,select{width:100%;padding:11px;margin:5px 0;background:#0c0e13;border:1px solid var(--l);border-radius:10px;color:var(--t);font:inherit}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.x{flex:0 0 auto}
+.m{border-top:1px dashed var(--l);padding:10px 0}.m:first-child{border:0}
+.tm{display:flex;justify-content:space-between;align-items:center;padding:3px 0}.tm small{color:var(--m);display:block}.tm .s{font-size:22px;color:var(--g);min-width:28px;text-align:center}.tm.w{color:var(--g)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:4px 0}.tabs .chip{white-space:nowrap;padding:3px 12px;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0b0d12;border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;background:0;border:0;color:var(--m);padding:9px 0 7px;font:11px system-ui}nav i{display:block;font-style:normal;font-size:20px}nav .on{color:var(--g)}
+#ov{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:9}#ov.on{display:flex}
+#sh{background:#12151c;border:1px solid var(--l);border-radius:20px 20px 0 0;width:100%;max-width:640px;margin:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sc{display:flex;justify-content:space-around;text-align:center;margin:10px 0}.sc .n{display:flex;align-items:center;gap:10px;justify-content:center}.sc .n button{width:46px;height:46px;border-radius:50%;border:1px solid var(--g);background:0;color:var(--g);font-size:24px}.sc .n b{font-size:34px;min-width:36px}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#222a3a;color:var(--t);padding:10px 18px;border-radius:12px;z-index:99;border:1px solid var(--g);max-width:90%}
+textarea{width:100%;height:140px;background:#0c0e13;color:var(--t);border:1px solid var(--l);border-radius:10px;font:12px monospace;direction:ltr}
+.u{direction:ltr;unicode-bidi:embed}.mu{color:var(--m);font-size:13px}.rules p{margin:.6em 0}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<nav>
+<button data-t="home" onclick="go('home')"><i>🏠</i>خانه</button>
+<button data-t="tours" onclick="go('tours')"><i>🏆</i>تورنمنت‌ها</button>
+<button data-t="players" onclick="go('players')"><i>👥</i>بازیکنان</button>
+<button data-t="champs" onclick="go('champs')"><i>👑</i>رتبه‌بندی</button>
+<button data-t="rules" onclick="go('rules')"><i>📜</i>قوانین</button>
+</nav>
+<div id="ov" onclick="if(event.target===this)cl()"><div id="sh"></div></div>
+<script>
+const CT=[["br","Brazil","برزیل"],["ar","Argentina","آرژانتین"],["fr","France","فرانسه"],["de","Germany","آلمان"],["es","Spain","اسپانیا"],["pt","Portugal","پرتغال"],["it","Italy","ایتالیا"],["gb","England","انگلیس"],["nl","Netherlands","هلند"],["be","Belgium","بلژیک"],["hr","Croatia","کرواسی"],["uy","Uruguay","اروگوئه"],["co","Colombia","کلمبیا"],["mx","Mexico","مکزیک"],["us","USA","آمریکا"],["jp","Japan","ژاپن"],["kr","South Korea","کره جنوبی"],["ma","Morocco","مراکش"],["sn","Senegal","سنگال"],["eg","Egypt","مصر"],["ng","Nigeria","نیجریه"],["tr","Turkey","ترکیه"],["pl","Poland","لهستان"],["dk","Denmark","دانمارک"],["se","Sweden","سوئد"],["ch","Switzerland","سوئیس"],["at","Austria","اتریش"],["ir","Iran","ایران"],["sa","Saudi Arabia","عربستان"],["au","Australia","استرالیا"]];
+const flag=c=>c==="gb"?"\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}":String.fromCodePoint(...[...c].map(x=>0x1F1E6+x.charCodeAt(0)-97));
+const fz=s=>[...String(s)].map(h=>{const k=h.charCodeAt(0);return k>=65&&k<=90?String.fromCodePoint(0x1D468+k-65):k>=97&&k<=122?String.fromCodePoint(0x1D482+k-97):k>=48&&k<=57?String.fromCodePoint(0x1D7CE+k-48):h}).join("");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const money=n=>n?fa(Number(n).toLocaleString("en")).replace(/,/g,"٬")+" تومان":"رایگان";
+const id=()=>Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,"0");
+let S;try{S=JSON.parse(localStorage.getItem("ec1"))}catch(e){}
+S=S&&S.p&&S.t?S:{p:[],t:[],sup:"@Zhyardastoor"};
+const save=()=>{try{localStorage.setItem("ec1",JSON.stringify(S))}catch(e){}};
+const P=i=>S.p.find(x=>x.id===i),T=i=>S.t.find(x=>x.id===i);
+const cnm=c=>CT.find(x=>x[0]===c);
+const lb=(t,pid)=>{const e=t.en.find(x=>x.p===pid);return e?flag(e.c)+" "+cnm(e.c)[1]:"❔"};
+const maxR=t=>Math.max(...t.m.map(x=>x.r));
+const teams=(t,r)=>2**(maxR(t)-r+1);
+const stEn=n=>n>4?"ROUND OF "+n:n==4?"SEMI FINAL":"THE FINAL";
+const stFa=n=>n>4?"مرحله ۱/"+fa(n):n==4?"نیمه‌نهایی":"فینال";
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let V={tab:"home"};
+const el=document.getElementById("app");
+const toast=m=>{const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)};
+function sheet(h){document.getElementById("sh").innerHTML=h;document.getElementById("ov").classList.add("on")}
+function cl(){document.getElementById("ov").classList.remove("on")}
+function go(tab,tid,r){V={tab,tid,r};render();window.scrollTo&&window.scrollTo(0,0)}
+
+/* ---------- منطق تورنمنت ---------- */
+function draw(t){
+  const ids=shuf(t.en.map(e=>e.p)),n=ids.length,size=2**Math.ceil(Math.log2(n)),R=Math.log2(size);
+  t.m=[];
+  for(let r=1;r<=R;r++)for(let i=0;i<size/2**r;i++)t.m.push({id:id(),r,pos:i,a:null,b:null,sa:null,sb:null,w:null});
+  t.m.filter(x=>x.r===1).forEach((m,i)=>{m.a=ids[i];const j=size-1-i;m.b=j<n?ids[j]:null;if(!m.b){m.w=m.a;m.bye=1}});
+  t.st="live";t.champ=null;fin(t);
+}
+function reset(t,r){t.m.filter(x=>x.r>=r).forEach(m=>{m.a=m.b=m.sa=m.sb=m.w=null;delete m.bye})}
+const done=(t,r)=>t.m.filter(x=>x.r===r).every(x=>x.w);
+const drawn=(t,r)=>t.m.some(x=>x.r===r&&x.a);
+const anyScore=t=>t.m.some(x=>x.sa!=null);
+function fin(t){const F=t.m.find(x=>x.r===maxR(t));t.st=F&&F.w?"done":"live";t.champ=F&&F.w?F.w:null}
+function nextDraw(t,r){
+  const w=shuf(t.m.filter(x=>x.r===r).map(x=>x.w)),nx=t.m.filter(x=>x.r===r+1);
+  reset(t,r+1);nx.forEach((m,i)=>{m.a=w[2*i];m.b=w[2*i+1]});
+}
+function findM(mid){for(const t of S.t){const m=t.m.find(x=>x.id===mid);if(m)return[t,m]}return[]}
+function setScore(t,m,sa,sb){
+  if(sa===sb)return toast("در مرحله حذفی مساوی ممکن نیست");
+  const w=sa>sb?m.a:m.b;
+  if(m.w&&m.w!==w&&drawn(t,m.r+1)){if(!confirm("نتیجه مرحله‌های بعد باطل می‌شود. ادامه می‌دهید؟"))return;reset(t,m.r+1)}
+  m.sa=sa;m.sb=sb;m.w=w;fin(t);save();cl();render();toast("✅ نتیجه ثبت شد")
+}
+function clearScore(mid){
+  const[t,m]=findM(mid);if(!m)return;
+  if(drawn(t,m.r+1)){if(!confirm("نتیجه مرحله‌های بعد باطل می‌شود. ادامه می‌دهید؟"))return;reset(t,m.r+1)}
+  m.sa=m.sb=m.w=null;fin(t);save();cl();render()
+}
+
+/* ---------- متن پیام (قالب رسمی) ---------- */
+const SEP="━━━━━━━━━━━━━━━━━━";
+const hdr=t=>`🏆🔥 ${fz("ELITE CUP")} | ${fz(t.name.toUpperCase())} 🔥🏆`;
+const tl=(t,pid)=>{if(!pid)return"❔ "+fz("TBD");const e=t.en.find(x=>x.p===pid);return`${flag(e.c)} ${fz(cnm(e.c)[1].toUpperCase())} 👤 @${P(pid).u}`};
+function roundText(t,r){
+  const n=teams(t,r),all=t.m.filter(x=>x.r===r),ms=all.filter(x=>!x.bye),by=all.filter(x=>x.bye);
+  const o=[hdr(t),`⚔️ ${fz(stEn(n))} 👑 ${fz("OFFICIAL DRAW")}`];
+  ms.forEach((m,i)=>o.push(`${SEP}\n\n🥊 ${fz("MATCH")} ${fz(pad(i+1))}\n\n${tl(t,m.a)}\n\n    ${m.w?`⚡ ${fz(m.sa)} - ${fz(m.sb)} ⚡ ✅`:`⚡ ${fz("VS")} ⚡`}\n\n${tl(t,m.b)}`));
+  if(by.length)o.push(`${SEP}\n\n🎟 ${fz("BYE")}\n\n`+by.map(m=>tl(t,m.a)).join("\n"));
+  if(r===maxR(t)&&t.champ)o.push(`${SEP}\n\n👑 ${fz("CHAMPION")}\n\n${tl(t,t.champ)}`);
+  o.push(`${SEP}\n\n👑 ${fz(pad(n))} ${fz("TEAMS")} ⚔️ ${fz(pad(ms.length))} ${fz(ms.length==1?"BATTLE":"BATTLES")} 🏆 ${fz("01")} ${fz("CHAMPION")}\n\n🔥 ${fz(r==1?"THE ROAD TO GLORY BEGINS!":"THE BATTLE CONTINUES!")}\n\n❤️ ${fz("GOOD LUCK EVERYONE")}\n\nجهت ثبت نتیجه :\n${S.sup||"@Zhyardastoor"}`);
+  return o.join("\n\n");
+}
+async function copy(s){
+  try{await navigator.clipboard.writeText(s);toast("کپی شد ✅")}
+  catch(e){const a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("کپی شد ✅")}catch(_){toast("کپی ناموفق بود")}a.remove()}
+}
+function share(tid,r){const t=T(tid),s=roundText(t,r);if(navigator.share)navigator.share({text:s}).catch(()=>{});else copy(s)}
+const cp=(tid,r)=>copy(roundText(T(tid),r));
+
+/* ---------- صفحه‌ها ---------- */
+const CREST='<svg width="64" height="72" viewBox="-22 -26 44 52"><path d="M-18,-18H-6L0,-24L6,-18H18V4L0,24L-18,4Z" fill="#10131a" stroke="#e3c47d" stroke-width="2.5"/><path d="M-8,-9H9L7,-5H-4V-1H5L4,3H-4V7H9L7,11H-8Z" fill="#e3c47d"/></svg>';
+const tc=t=>`<div class="card k" onclick="go('t','${t.id}')"><b>${esc(t.name)}</b>${t.arch?" 📦":""}<div><span class="chip ${t.st=="live"?"on":t.st=="done"?"ok":""}">${{reg:"ثبت‌نام",live:"در جریان",done:"پایان‌یافته"}[t.st]}</span><span class="chip">${fa(t.en.length)}/${fa(t.cap)} نفر</span><span class="chip">${money(t.fee)}</span></div></div>`;
+function home(){
+  const a=S.t.filter(t=>!t.arch),lv=a.filter(t=>t.st=="live");
+  const st=(n,l)=>`<div><b>${fa(n)}</b><span>${l}</span></div>`;
+  return`<div class="hero">${CREST}<h1 class="gt">ELITE CUP</h1><p>سامانه رسمی مدیریت مسابقات eFootball</p></div>
+<div class="stats">${st(S.p.length,"بازیکن")}${st(a.length,"تورنمنت")}${st(lv.length,"در جریان")}${st(S.t.filter(t=>t.st=="done").length,"قهرمان")}</div>
+<button class="btn g" onclick="tform()">➕ ساخت تورنمنت جدید</button>
+${lv.length?"<h3>⚔️ در حال برگزاری</h3>"+lv.map(tc).join(""):""}
+<button class="btn" onclick="backup()">💾 پشتیبان‌گیری و بازیابی</button>
+<button class="btn" onclick="supf()">🎧 پشتیبانی: <span class="u">${esc(S.sup)}</span></button>`;
+}
+function tours(){
+  const a=S.t.filter(t=>!t.arch),b=S.t.filter(t=>t.arch);
+  return`<h2 class="gt">🏆 تورنمنت‌ها</h2><button class="btn g" onclick="tform()">➕ ساخت تورنمنت جدید</button>${a.length?a.slice().reverse().map(tc).join(""):'<p class="mu">هنوز تورنمنتی نساخته‌اید. دکمهٔ بالا را بزنید.</p>'}${b.length?"<h3>📦 بایگانی</h3>"+b.map(tc).join(""):""}`;
+}
+function tform(tid){
+  const t=tid?T(tid):null;
+  sheet(`<h3>${t?"ویرایش تورنمنت":"تورنمنت جدید"}</h3><input id="fn" placeholder="نام تورنمنت" value="${esc(t?t.name:"")}"><input id="fc" type="number" inputmode="numeric" placeholder="ظرفیت (۲ تا ۳۰)" value="${t?t.cap:16}" ${t&&t.st!="reg"?"disabled":""}><input id="ff" type="number" inputmode="numeric" placeholder="هزینه ورودی (تومان) — ۰ یعنی رایگان" value="${t?t.fee:0}"><button class="btn g" onclick="tsave('${tid||""}')">ذخیره</button>`);
+}
+function tsave(tid){
+  const n=document.getElementById("fn").value.trim(),c=+document.getElementById("fc").value,f=+document.getElementById("ff").value||0;
+  if(n.length<2)return toast("نام تورنمنت را وارد کنید");
+  if(!(c>=2&&c<=30))return toast("ظرفیت باید بین ۲ تا ۳۰ باشد");
+  if(f<0)return toast("هزینه نامعتبر است");
+  if(tid){const t=T(tid);if(t.st=="reg"&&c<t.en.length)return toast("ظرفیت کمتر از ثبت‌نامی‌هاست");t.name=n;if(t.st=="reg")t.cap=c;t.fee=f}
+  else S.t.push({id:id(),name:n,cap:c,fee:f,st:"reg",en:[],m:[]});
+  save();cl();render()
+}
+function td(){
+  const t=T(V.tid);if(!t){V.tab="tours";return tours()}
+  let h=`<button class="btn s" onclick="go('tours')">🔙 تورنمنت‌ها</button><div class="card"><h2>${esc(t.name)}${t.arch?" 📦":""}</h2><span class="chip ${t.st=="live"?"on":t.st=="done"?"ok":""}">${{reg:"ثبت‌نام",live:"در جریان",done:"پایان‌یافته"}[t.st]}</span><span class="chip">${fa(t.en.length)}/${fa(t.cap)} نفر</span><span class="chip">${money(t.fee)}</span></div>`;
+  if(t.st=="reg"){
+    const free=S.p.filter(p=>!t.en.some(e=>e.p===p.id)),fc=CT.filter(c=>!t.en.some(e=>e.c===c[0]));
+    h+=`<div class="card"><h3>➕ ثبت بازیکن</h3>${t.en.length>=t.cap?'<p class="mu">ظرفیت تکمیل است.</p>':free.length?`<select id="ep">${free.map(p=>`<option value="${p.id}">${esc(p.n)} (@${esc(p.u)})</option>`).join("")}</select><select id="ec">${fc.map(c=>`<option value="${c[0]}">${flag(c[0])} ${c[1]} — ${c[2]}</option>`).join("")}</select><button class="btn g" onclick="eadd('${t.id}')">افزودن به تورنمنت</button>`:'<p class="mu">ابتدا از بخش «بازیکنان» بازیکن اضافه کنید.</p>'}</div>`;
+    h+=`<div class="card"><h3>👥 شرکت‌کنندگان</h3>${t.en.length?t.en.map(e=>`<div class="row" style="margin:6px 0"><span>${flag(e.c)} ${cnm(e.c)[1]}<small class="mu u" style="display:block">@${esc(P(e.p).u)}</small></span>${t.fee?`<button class="chip x ${e.paid?"ok":""}" onclick="epay('${t.id}','${e.p}')">${e.paid?"✅ پرداخت شد":"⏳ پرداخت؟"}</button>`:""}<button class="chip x" onclick="edel('${t.id}','${e.p}')">✖️</button></div>`).join(""):'<p class="mu">هنوز کسی ثبت‌نام نکرده است.</p>'}</div>`;
+    h+=`<button class="btn g" onclick="start('${t.id}')">🚀 شروع تورنمنت و قرعه‌کشی خودکار</button><button class="btn" onclick="tform('${t.id}')">✏️ ویرایش نام، ظرفیت و هزینه</button>`;
+  }else{
+    const R=maxR(t);let r=V.r;if(!r){r=1;while(r<R&&done(t,r))r++}
+    h+=`<div class="tabs">${Array.from({length:R},(_,i)=>i+1).map(x=>`<button class="chip ${x===r?"on":""}" onclick="go('t','${t.id}',${x})">${stFa(teams(t,x))}</button>`).join("")}</div>`;
+    if(t.champ)h+=`<div class="card" style="text-align:center;border-color:var(--g)"><div style="font-size:40px">🏆</div><h2 class="gt">قهرمان</h2><b>${lb(t,t.champ)}</b><div class="mu u">@${esc(P(t.champ).u)}</div></div>`;
+    h+=`<div class="card"><b>${fz(stEn(teams(t,r)))}</b>`;
+    if(!drawn(t,r))h+='<p class="mu">قرعهٔ این مرحله هنوز انجام نشده است.</p>';
+    h+=t.m.filter(x=>x.r===r).map(m=>{
+      if(m.bye)return`<div class="m"><div class="tm"><span>${lb(t,m.a)}<small class="u">@${esc(P(m.a).u)}</small></span><span class="chip ok">🎟 صعود مستقیم</span></div></div>`;
+      const L=(pid,s)=>pid?`<div class="tm ${m.w===pid?"w":""}"><span>${lb(t,pid)}<small class="u">@${esc(P(pid).u)}</small></span><b class="s">${m.sa!=null?s:""}</b></div>`:'<div class="tm"><span class="mu">❔ مشخص نشده</span></div>';
+      return`<div class="m ${m.a&&m.b?"k":""}" ${m.a&&m.b?`onclick="sc('${m.id}')"`:""}>${L(m.a,m.sa)}${L(m.b,m.sb)}${m.a&&m.b?`<div class="mu">${m.w?"برای ویرایش بزنید ✏️":"برای ثبت گل بزنید ⚽"}</div>`:""}</div>`}).join("")+"</div>";
+    if(r<R&&done(t,r))h+=`<button class="btn g" onclick="ndraw('${t.id}',${r})">🎲 ${drawn(t,r+1)?"قرعه مجدد":"قرعه‌کشی"} ${stFa(teams(t,r+1))}</button>`;
+    if(r===1&&!anyScore(t))h+=`<button class="btn" onclick="redraw('${t.id}')">🔄 قرعه مجدد مرحله اول</button>`;
+    if(drawn(t,r))h+=`<div class="row"><button class="btn" onclick="cp('${t.id}',${r})">📋 کپی متن مرحله</button><button class="btn" onclick="share('${t.id}',${r})">📤 اشتراک</button></div>`;
+  }
+  h+=`<div class="row"><button class="btn" onclick="arch('${t.id}')">${t.arch?"♻️ بازگردانی":"📦 بایگانی"}</button><button class="btn d" onclick="tdel('${t.id}')">🗑 حذف</button></div>`;
+  return h;
+}
+function eadd(tid){
+  const t=T(tid),p=document.getElementById("ep").value,c=document.getElementById("ec").value;
+  if(t.en.length>=t.cap||t.en.some(e=>e.p===p||e.c===c))return toast("امکان ثبت وجود ندارد");
+  t.en.push({p,c,paid:false});save();render()
+}
+function edel(tid,p){const t=T(tid);t.en=t.en.filter(e=>e.p!==p);save();render()}
+function epay(tid,p){const e=T(tid).en.find(x=>x.p===p);e.paid=!e.paid;save();render()}
+function start(tid){
+  const t=T(tid);if(t.en.length<2)return toast("حداقل ۲ بازیکن لازم است");
+  const np=t.fee?t.en.filter(e=>!e.paid).length:0;
+  if(!confirm(`تورنمنت با ${fa(t.en.length)} بازیکن شروع شود؟`+(np?`\n⚠️ ${fa(np)} نفر هنوز پرداخت نکرده‌اند.`:"")))return;
+  draw(t);save();go("t",tid,1)
+}
+function redraw(tid){if(confirm("قرعهٔ مرحله اول دوباره انجام شود؟")){draw(T(tid));save();render()}}
+function ndraw(tid,r){const t=T(tid);if(anyScore(t)&&drawn(t,r+1)&&t.m.some(x=>x.r>r&&x.w)&&!confirm("نتایج ثبت‌شده مرحله بعد پاک می‌شود. ادامه می‌دهید؟"))return;nextDraw(t,r);fin(t);save();go("t",tid,r+1);toast("🎲 قرعه انجام شد")}
+function arch(tid){const t=T(tid);t.arch=!t.arch;save();go(t.arch?"tours":"t",tid)}
+function tdel(tid){if(confirm("این تورنمنت برای همیشه حذف شود؟")){S.t=S.t.filter(t=>t.id!==tid);save();go("tours")}}
+function sc(mid){
+  const[t,m]=findM(mid);if(!m||!m.a||!m.b)return;
+  window.SC={mid,a:m.sa||0,b:m.sb||0};
+  sheet(`<h3>${stFa(teams(t,m.r))}</h3><div class="sc"><div>${lb(t,m.a)}<div class="mu u">@${esc(P(m.a).u)}</div><div class="n"><button onclick="stp('a',-1)">−</button><b id="na">${SC.a}</b><button onclick="stp('a',1)">+</button></div></div><div>${lb(t,m.b)}<div class="mu u">@${esc(P(m.b).u)}</div><div class="n"><button onclick="stp('b',-1)">−</button><b id="nb">${SC.b}</b><button onclick="stp('b',1)">+</button></div></div></div><button class="btn g" onclick="ssave()">✅ ثبت نتیجه</button>${m.w?`<button class="btn d" onclick="clearScore('${mid}')">🗑 پاک کردن نتیجه</button>`:""}`);
+}
+function stp(s,d){SC[s]=Math.max(0,Math.min(99,SC[s]+d));document.getElementById("n"+s).textContent=SC[s]}
+function ssave(){const[t,m]=findM(SC.mid);setScore(t,m,SC.a,SC.b)}
+
+function pl(){
+  return`<h2 class="gt">👥 بازیکنان</h2><div class="card"><input id="pn" placeholder="نام بازیکن"><input id="pu" class="u" placeholder="@username تلگرام (اجباری)" autocapitalize="off"><button class="btn g" onclick="padd()">➕ افزودن بازیکن</button></div>${S.p.length?S.p.map(p=>`<div class="card row"><span><b>${esc(p.n)}</b><span class="mu u" style="display:block">@${esc(p.u)}</span></span><button class="chip x" onclick="pdel('${p.id}')">🗑</button></div>`).join(""):'<p class="mu">هنوز بازیکنی اضافه نشده است.</p>'}`;
+}
+function padd(){
+  const n=document.getElementById("pn").value.trim(),u=document.getElementById("pu").value.trim().replace(/^@/,"");
+  if(n.length<2)return toast("نام بازیکن را وارد کنید");
+  if(!/^[A-Za-z0-9_]{5,32}$/.test(u))return toast("یوزرنیم تلگرام معتبر و اجباری است");
+  if(S.p.some(p=>p.u.toLowerCase()===u.toLowerCase()))return toast("این یوزرنیم قبلاً ثبت شده است");
+  S.p.push({id:id(),n,u});save();render()
+}
+function pdel(pid){
+  if(S.t.some(t=>t.en.some(e=>e.p===pid)))return toast("این بازیکن در تورنمنت ثبت‌نام دارد");
+  if(confirm("بازیکن حذف شود؟")){S.p=S.p.filter(p=>p.id!==pid);save();render()}
+}
+function champs(){
+  const st={};S.p.forEach(p=>st[p.id]={p,w:0,c:0,g:0});
+  S.t.forEach(t=>{t.m.forEach(m=>{if(m.w&&st[m.w]&&!m.bye)st[m.w].w++});if(t.champ&&st[t.champ])st[t.champ].c++});
+  const rk=Object.values(st).filter(x=>x.w||x.c).sort((a,b)=>b.c-a.c||b.w-a.w);
+  const ch=S.t.filter(t=>t.champ);
+  return`<h2 class="gt">👑 رتبه‌بندی و قهرمانان</h2>${rk.length?`<div class="card">${rk.map((x,i)=>`<div class="row" style="margin:6px 0"><span>${["🥇","🥈","🥉"][i]||fa(i+1)+"."} <b>${esc(x.p.n)}</b> <span class="mu u">@${esc(x.p.u)}</span></span><span class="x mu">🏆 ${fa(x.c)} • برد ${fa(x.w)}</span></div>`).join("")}</div>`:'<p class="mu">بعد از ثبت اولین نتایج، رتبه‌بندی اینجا ساخته می‌شود.</p>'}${ch.length?"<h3>🏆 تالار قهرمانان</h3>"+ch.map(t=>`<div class="card"><b>${esc(t.name)}</b><div>${lb(t,t.champ)} — ${esc(P(t.champ).n)}</div></div>`).join(""):""}`;
+}
+const RULES=["⚒ <b>بخش اول | تنظیمات بازی</b><br>✅ زمان بازی: ۱۰ دقیقه • 🚫 مصدومیت: اختیاری<br>💠 وقت اضافه و پنالتی: فعال • 🔄 تعویض و تاکتیک: ۶<br>🔋 وضعیت بازیکنان: EXCELLENT<br>⭕️ رعایت نکردن تنظیمات توسط حریف، با مدرک معتبر، یک گل جریمه دارد.","💵 <b>بخش دوم | قوانین مالی</b><br>پس از واریز ورودی، مبلغ به هیچ عنوان قابل برگشت نیست.","❤️ <b>بخش سوم | قوانین مسابقات</b>","🏴 <b>۱ | لوگوی تیم:</b> لوگوی اشتباه یا مغایر، با مدرک، یک گل جریمه دارد.","🏴 <b>۲ | عدم حضور حریف:</b> اگر حریف آنلاین نشود یا به پیام پیوی پاسخ ندهد، پس از پایان مهلت، برد به بازیکن حاضر می‌رسد.","🏴 <b>۳ | قطع شدن بازی:</b> با زنگ خوردن گوشی، نول شدن یا قطع اتصال، مسابقه با همان نتیجه قبلی ادامه می‌یابد.","🏴 <b>۴ | مچ نشدن بازی:</b> برنده با تاس مشخص می‌شود. 🎲","🏴 <b>۵ | سیستم دفاعی:</b> سیستم ۵ دفاعه یا عقب بردن غیرمجاز خطوط، با مدرک، یک گل جریمه دارد.","🏴 <b>۶ | اینترنت مجاز:</b> فقط اینترنت همراه اول (MCI) مجاز است.","🏴 <b>۷ | لگ و تأخیر:</b> قبل از دقیقه ۴۰ دیس بزنید و مدرک را به پیوی مدیریت بدهید. با تأیید مدرک، گل‌ها باطل و مسابقه از ابتدا برگزار می‌شود. اگر مدرک پذیرفته نشود یا بعد از دقیقه ۴۰ دیس بزنید، مسابقه با همان نتیجه ادامه می‌یابد.","❗ <b>بخش چهارم | تذکرات پایانی</b><br>مطالعه و رعایت همهٔ قوانین الزامی است و در صورت تخلف، تصمیم نهایی با مدیریت ELITE CUP است.<br><br>🇪🇺 رقابت جوانمردانه، قهرمانی واقعی<br><span class='u'>ONE COMPETITION. ONE CHAMPION.</span>"];
+const rules=()=>`<h2 class="gt">📜 قوانین رسمی مسابقات</h2><div class="card rules">${RULES.map(r=>`<p>${r}</p>`).join("")}</div>`;
+function backup(){
+  sheet(`<h3>💾 پشتیبان‌گیری</h3><p class="mu">متن زیر همهٔ اطلاعات برنامه است. کپی و در جای امن نگه دارید. برای بازیابی، متن را در کادر بچسبانید.</p><textarea id="bk">${esc(JSON.stringify(S))}</textarea><div class="row"><button class="btn" onclick="copy(document.getElementById('bk').value)">📋 کپی</button><button class="btn d" onclick="restore()">♻️ بازیابی</button></div>`);
+}
+function restore(){
+  try{const d=JSON.parse(document.getElementById("bk").value);if(!Array.isArray(d.p)||!Array.isArray(d.t))throw 0;
+    if(!confirm("اطلاعات فعلی با این پشتیبان جایگزین شود؟"))return;S=d;save();cl();go("home");toast("✅ بازیابی شد")}
+  catch(e){toast("متن پشتیبان معتبر نیست")}
+}
+function supf(){sheet(`<h3>🎧 یوزرنیم پشتیبانی</h3><input id="sp" class="u" value="${esc(S.sup)}"><button class="btn g" onclick="S.sup='@'+document.getElementById('sp').value.trim().replace(/^@/,'');save();cl();render()">ذخیره</button>`)}
+
+function render(){
+  const f={home,tours,t:td,players:pl,champs,rules}[V.tab]||home;
+  el.innerHTML=f();
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===(V.tab==="t"?"tours":V.tab)));
+}
+render();
+</script>
+</body>
+</html>
